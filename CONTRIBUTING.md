@@ -30,7 +30,7 @@ include:
 4. Run the tests: `pytest -q tests`
 5. Open a pull request describing what you changed and why.
 
-All pull requests are tested automatically on Python 3.9–3.12.
+All pull requests are tested automatically on Python 3.10–3.13.
 
 ## Code of conduct
 
