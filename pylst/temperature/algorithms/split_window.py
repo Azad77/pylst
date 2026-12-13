@@ -1,3 +1,7 @@
+# Portions of this file are adapted from pylandtemp
+# (https://github.com/pylandtemp/pylandtemp), Copyright (c) Oladimeji Mudele,
+# licensed under the Apache License 2.0 (see LICENSES/Apache-2.0-pylandtemp.txt).
+# Modified for pylst. See NOTICE.
 from __future__ import annotations
 
 import warnings
