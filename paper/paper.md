@@ -9,7 +9,7 @@ tags:
   - Google Earth Engine
 authors:
   - name: Azad Rasul
-    orcid: 0000-0000-0000-0000   # TODO: replace with your ORCID
+    orcid: 0000-0001-5141-0577
     corresponding: true
     affiliation: 1
 affiliations:
@@ -70,10 +70,13 @@ forestry by providing:
 - optional data access through Google Earth Engine, so users do not need to
   download and manage large archives locally.
 
-The package was developed during research and teaching on LST in the
-Kurdistan Region of Iraq and is used to teach thermal remote sensing.
-<!-- TODO: add concrete research use, e.g. your own papers or theses that used
-     pylst; JOSS reviewers weigh evidence of research impact. -->
+`pylst` grew out of the author's research on surface urban heat and cool
+islands in Erbil, Iraq. Its `nrs` function implements the Normalized Ratio
+Scale technique introduced by @Rasul2017 for comparing LST between dates with
+different overall temperature levels, so that this published method is
+available as a reusable, tested function rather than as one-off analysis code.
+The repository includes a worked case study for Erbil using Landsat 9 data
+exported from Google Earth Engine.
 
 # State of the field
 
@@ -116,7 +119,7 @@ name, `pylst` and PyLST [@Parvar2024] are independent projects.
 - `pylst.spatial_analysis`: zonal statistics (`calculate_zs`) and change
   detection (`analyze_images`);
 - `pylst.normalization`: normalisation of LST for multi-temporal comparison
-  (`nrs`, min–max and z-score);
+  (`nrs`, the Normalized Ratio Scale of @Rasul2017; min–max and z-score);
 - `pylst.visualization`: raster display (`rastshow`).
 
 Pixels with physically unrealistic LST are set to NaN with a warning rather
@@ -145,15 +148,15 @@ GitHub Actions for Python 3.10–3.13.
 # Acknowledgements
 
 The author thanks Oladimeji Mudele, whose `pylandtemp` package provided the
-basis for several `pylst` components.
-<!-- TODO: add funding or institutional support if any. -->
+basis for several `pylst` components. No specific funding was received for
+this work.
 
 # AI usage disclosure
 
-<!-- TODO: edit to match what you actually did. -->
-Generative AI (Claude, Anthropic) was used to draft this manuscript and to
-help prepare repository documentation and continuous-integration
-configuration. The author reviewed and edited all content, made the core
+Generative AI (Claude, Anthropic) was used to draft this manuscript, to check
+references, and to help prepare repository documentation, licence attribution
+files and continuous-integration configuration. It was not used to write the
+package's scientific algorithms. The author reviewed and edited all content, made the core
 design decisions, and takes full responsibility for the software and paper.
 
 # References
