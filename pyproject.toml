@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pylst"
-version = "0.1.0"                               # ← updated here
+version = "0.1.0"
 description = "A Python package for processing and visualizing Landsat LST data."
 readme = {file = "README.md", content-type = "text/markdown"}
 requires-python = ">=3.9"
@@ -48,8 +48,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/pylst/lst"
-Repository = "https://github.com/pylst/lst.git"
+Homepage = "https://github.com/Azad77/pylst"
+Repository = "https://github.com/Azad77/pylst"
+Issues = "https://github.com/Azad77/pylst/issues"
+DOI = "https://doi.org/10.5281/zenodo.18636232"
 
 [tool.setuptools.packages.find]
 where = ["."]

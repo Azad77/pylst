@@ -1,10 +1,30 @@
 cff-version: 1.2.0
-message: "If you use pylst in your research, please cite it as follows:"
+message: "If you use pylst in your research, please cite it as below."
+title: "pylst: A Python package for processing and visualizing Landsat land surface temperature"
+type: software
 authors:
   - family-names: Rasul
     given-names: Azad
-title: pylst: A Python package for Landsat LST data processing
-version: 0.0.2
-url: https://github.com/yourusername/pylst
+    email: azad.rasul@soran.edu.iq
+    affiliation: "Soran University, Kurdistan Region, Iraq"
+version: 0.1.0
+date-released: 2026-03-06
 license: MIT
-date-released: 2024-01-19
+# Concept DOI: always resolves to the latest archived version on Zenodo
+doi: 10.5281/zenodo.18636232
+repository-code: "https://github.com/Azad77/pylst"
+url: "https://pypi.org/project/pylst/"
+keywords:
+  - land surface temperature
+  - LST
+  - Landsat
+  - thermal infrared
+  - remote sensing
+  - Google Earth Engine
+  - Python
+abstract: >-
+  pylst is an open-source Python package for processing and visualizing
+  Landsat land surface temperature (LST), from raw thermal bands to LST maps.
+  It provides brightness-temperature conversion, several emissivity methods,
+  mono-window and split-window LST algorithms, Landsat data access via
+  Google Earth Engine, visualization, zonal statistics and change detection.
