@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Build paper PDF
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build draft PDF
         uses: openjournals/openjournals-draft-action@master
         with:
