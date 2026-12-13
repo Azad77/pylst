@@ -140,7 +140,7 @@ lst = lst_runner.run(
 
 The test suite covers brightness temperature, emissivity, mono-window and
 split-window LST, normalisation and plotting, and runs automatically on
-GitHub Actions for Python 3.9–3.12.
+GitHub Actions for Python 3.10–3.13.
 
 # Acknowledgements
 
