@@ -70,14 +70,6 @@ forestry by providing:
 - optional data access through Google Earth Engine, so users do not need to
   download and manage large archives locally.
 
-`pylst` grew out of the author's research on surface urban heat and cool
-islands in Erbil, Iraq. Its `nrs` function implements the Normalized Ratio
-Scale technique introduced by @Rasul2017 for comparing LST between dates with
-different overall temperature levels, so that this published method is
-available as a reusable, tested function rather than as one-off analysis code.
-The repository includes a worked case study for Erbil using Landsat 9 data
-exported from Google Earth Engine.
-
 # State of the field
 
 Several open tools retrieve LST from Landsat. @Ermida2020 published Google
@@ -106,7 +98,23 @@ name, `pylst` and PyLST [@Parvar2024] are independent projects.
 
 # Software design
 
-`pylst` is organised into small modules with array inputs and outputs:
+Three design decisions shape `pylst`. First, the core retrieval functions take
+and return NumPy arrays rather than files or Earth Engine objects. This keeps
+the algorithms independent of how data are obtained (local GeoTIFFs, Earth
+Engine exports or other sensors' bands rescaled to the same units), makes them
+easy to test with small synthetic arrays, and lets users combine them with
+rasterio, xarray or Dask for large scenes. The trade-off is that users handle
+reading and georeferencing themselves; `pylst.open` provides helpers for the
+common cases. Second, emissivity and LST methods are registered by name in
+runner objects instead of being called through separate entry points. Changing
+the algorithm is then a one-argument change, which is what method-comparison
+studies need, and a new algorithm can be added by registering one class
+without changing existing code. Third, the Earth Engine client and the vector-analysis
+dependencies (GeoPandas, rasterstats) are imported only where they are used, so
+the retrieval code can be imported and tested without Earth Engine credentials
+or a vector-analysis stack.
+
+The package is organised into small modules:
 
 - `pylst.temperature`: `BrightnessTemperatureLandsat` (sensor-specific
   calibration constants) and LST algorithms registered in `lst_runner`
@@ -145,6 +153,19 @@ The test suite covers brightness temperature, emissivity, mono-window and
 split-window LST, normalisation and plotting, and runs automatically on
 GitHub Actions for Python 3.10–3.13.
 
+# Research impact statement
+
+`pylst` grew out of the author's research on surface urban heat and cool
+islands in Erbil, Iraq. Its `nrs` function implements the Normalized Ratio
+Scale technique introduced by @Rasul2017 for comparing LST between dates with
+different overall temperature levels, making this published method available as
+a reusable, tested function rather than as one-off analysis code. The
+repository provides reproducible materials: a worked case study for Erbil using
+Landsat 9 Collection 2 data exported from Google Earth Engine, tutorial scripts
+for the main workflows, and an automated test suite. The package has been
+distributed on PyPI since 2023, and releases are archived on Zenodo under the
+concept DOI 10.5281/zenodo.18636232 so that analyses can cite the version used.
+
 # Acknowledgements
 
 The author thanks Oladimeji Mudele, whose `pylandtemp` package provided the
@@ -153,10 +174,14 @@ this work.
 
 # AI usage disclosure
 
-Generative AI (Claude, Anthropic) was used to draft this manuscript, to check
-references, and to help prepare repository documentation, licence attribution
-files and continuous-integration configuration. It was not used to write the
-package's scientific algorithms. The author reviewed and edited all content, made the core
-design decisions, and takes full responsibility for the software and paper.
+Generative AI (Claude, Anthropic) was used to draft this manuscript and to help
+prepare repository documentation, licence attribution files and
+continuous-integration configuration. It was not used to write the package's
+scientific algorithms. Its output was verified as follows: every reference was
+checked against Crossref metadata; the code example in this paper and in the
+README was executed against the released package; the test suite was run
+locally and on GitHub Actions; and the author reviewed and edited all text,
+made the core design decisions, and takes full responsibility for the software
+and paper.
 
 # References
