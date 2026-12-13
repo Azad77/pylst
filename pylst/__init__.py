@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-__version__ = "0.0.3"
+__version__ = "0.1.0"
 # pylst/__init__.py
 """
 pylst
@@ -36,7 +36,7 @@ from .open import (
 from .visualization import (
     rastshow)
 
-# ─── Spatial Analysis ────────────────────────────────────────────────────
+# ─── Spatial Analysis ───────────────────────────────────────────────────
 # spatial_analysis has extra dependencies (e.g. geopandas) that are not
 # always required by users of the core library. Import lazily so that
 # installing pylst doesn't force geopandas installation for everyone.
