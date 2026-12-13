@@ -1,5 +1,6 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.9%2B-blue" alt="Python versions">
+  <a href="https://github.com/Azad77/pylst/actions/workflows/tests.yml"><img src="https://github.com/Azad77/pylst/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <a href="https://pypi.org/project/pylst/"><img src="https://img.shields.io/pypi/v/pylst.svg?color=brightgreen" alt="PyPI version"></a>
   <a href="https://pypi.org/project/pylst/"><img src="https://img.shields.io/pypi/pyversions/pylst.svg" alt="Python versions"></a>
   <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
@@ -82,8 +83,8 @@ Erbil case study using Google Earth Engine.
 
 | Module | What it does |
 |---|---|
-| `pylst.temperature` | Brightness temperature; LST algorithms: mono-window, Jiménez-Muñoz single-channel, and split-window (Sobrino 1993, Kerr, McMillin, Price, …) via `lst_runner` |
-| `pylst.emissivity` | Emissivity methods (Avdan, Gopinadh, Xiaolei, …) via `emissivity_runner` |
+| `pylst.temperature` | Brightness temperature (Landsat 5, 7, 8, 9); LST algorithms: mono-window and split-window (Sobrino 1993, Jiménez-Muñoz 2014, Kerr, McMillin, Price) via `lst_runner` |
+| `pylst.emissivity` | Emissivity methods (Avdan, Gopinadh, Xiaolei) via `emissivity_runner` |
 | `pylst.open` | Open rasters (`remopener`) and download Landsat scenes (`download_images`) |
 | `pylst.utils` | NDVI, fractional vegetation cover, cavity effect, masks, rescaling |
 | `pylst.visualization` | Raster display (`rastshow`) |
@@ -114,6 +115,24 @@ The DOI above always points to the latest version. GitHub's
 **"Cite this repository"** button (from `CITATION.cff`) gives APA and BibTeX
 formats.
 
+## Contributing
+
+Bug reports, questions and pull requests are welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for how to report issues, run the tests and
+add new algorithms.
+
+## Acknowledgements
+
+Several pylst components (brightness temperature, emissivity and split-window
+LST) are adapted from [pylandtemp](https://github.com/pylandtemp/pylandtemp)
+by Oladimeji Mudele, licensed under the Apache License 2.0. See
+[NOTICE](NOTICE) and [LICENSES/](LICENSES).
+
+**Note:** pylst is not related to *PyLST* (Parvar & Salmanmahiny, 2024,
+*Environmental Earth Sciences*), a separate graphical application with a
+similar name.
+
 ## License
 
-pylst is released under the [MIT License](LICENSE).
+pylst is released under the [MIT License](LICENSE). Portions adapted from
+pylandtemp are under the Apache License 2.0 (see [NOTICE](NOTICE)).

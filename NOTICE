@@ -1,0 +1,18 @@
+pylst
+Copyright (c) 2023-2026 Azad Rasul
+Licensed under the MIT License (see LICENSE).
+
+This product includes software adapted from pylandtemp
+(https://github.com/pylandtemp/pylandtemp), Copyright (c) Oladimeji Mudele,
+licensed under the Apache License, Version 2.0 (see
+LICENSES/Apache-2.0-pylandtemp.txt).
+
+Files containing code adapted from pylandtemp (modified for pylst; changes
+include Landsat 5/7/9 support, registry-based method selection, input
+validation and restructuring):
+  - pylst/pylst.py
+  - pylst/emissivity/algorithms.py
+  - pylst/temperature/brightness_temperature.py
+  - pylst/temperature/algorithms/split_window.py
+  - pylst/utils.py
+  - tests/test_split_window_temperature.py
