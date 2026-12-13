@@ -95,7 +95,7 @@ Erbil case study using Google Earth Engine.
 If you use pylst in your research, please cite it:
 
 > Rasul, A. (2026). *pylst: A Python package for processing and visualizing
-> Landsat land surface temperature* (Version 0.1.0) [Computer software].
+> Landsat land surface temperature* (Version 0.1.1) [Computer software].
 > Zenodo. https://doi.org/10.5281/zenodo.18636232
 
 ```bibtex
@@ -103,7 +103,7 @@ If you use pylst in your research, please cite it:
   author    = {Rasul, Azad},
   title     = {pylst: A Python package for processing and visualizing Landsat land surface temperature},
   year      = {2026},
-  version   = {0.1.0},
+  version   = {0.1.1},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.18636232},
   url       = {https://github.com/Azad77/pylst}
